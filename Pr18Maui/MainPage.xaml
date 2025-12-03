@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pr18Maui.MainPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="7.5*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Label Text="Бой против монстра" Grid.Row="0" Grid.Column="0" HorizontalOptions="Center" FontAttributes="Bold" FontSize="Title"/>
+        <Grid Grid.Row="1" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="0.01*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="0.1*"/>
+            </Grid.ColumnDefinitions>
+            <Frame  Grid.Row="0" Grid.Column="1" CornerRadius="20" Margin="10" >
+                <FlexLayout Direction="Column">
+                    <Label Text="Игрок" FontAttributes="Bold" Margin="1.5"/>
+                    <Label Text="HP: 100/100" Margin="1.5"/>
+                    <ProgressBar Progress="1" ProgressColor="Green" Margin="1.5"/>
+                    <Label Text="Сила 6-12" Margin="1.5"/>
+                </FlexLayout>
+            </Frame>
+            <Border StrokeThickness="2" Grid.Row="0" Grid.Column="2"> </Border>
+            
+            <Frame Grid.Row="0" Grid.Column="3" CornerRadius="20" Margin="10" >
+                <FlexLayout Direction="Column" Margin="1.5">
+                    <Label Text="Монстр" FontAttributes="Bold" Margin="1.5"/>
+                    <Label Text="HP: 80/80" Margin="1.5"/>
+                    <ProgressBar Progress="1" ProgressColor="Red" Margin="1"/>
+                    <Label Text="Сила 5-10" Margin="1.5"/>
+                </FlexLayout>
+            </Frame>
+        </Grid>
+        <FlexLayout Grid.Row="2" Grid.Column="0" Direction="Row" Wrap="Wrap" JustifyContent="Center" >
+            <Button TextColor="Black" BackgroundColor="Gray" Text="Атаковать" Margin="3, 0" VerticalOptions="Center" FontAttributes="Bold" WidthRequest="150" IsEnabled="False" x:Name="AttackButton"/>
+            <Button TextColor="Black" BackgroundColor="Gray" Text="Вылечиться" Margin="3, 0" VerticalOptions="Center" FontAttributes="Bold" WidthRequest="150" IsEnabled="False" x:Name="HealthButton"/>
+            <Button TextColor="Black" BackgroundColor="Gray" Text="Супер-атака" Margin="3, 0" VerticalOptions="Center" FontAttributes="Bold" WidthRequest="150" IsEnabled="False" x:Name="SuperAttackButton"/>
+            <Button Text="Новая игра" Margin="3, 0" VerticalOptions="Center" TextColor="White" BackgroundColor="Indigo" FontAttributes="Bold" WidthRequest="150" x:Name="NewGameButton" Clicked="NewGame_Clicked" AutomationProperties.IsInAccessibleTree="False"/>
+        </FlexLayout>
+        <Frame Grid.Row="3" Grid.Column="0" CornerRadius="10" Margin="50, 10, 50, 30">
+            <Label Text="Бой начат..." HorizontalOptions="Start" x:Name="ConsoleLabel"/>
+        </Frame>
+    </Grid>
+</ContentPage>
+
